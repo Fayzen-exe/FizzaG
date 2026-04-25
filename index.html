@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fizza Collection – Premium Fashion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ========== TOAST ========== -->
+<div id="toast" class="toast"></div>
+
+<!-- ========== AUTH MODAL ========== -->
+<div id="authModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('authModal')"><i class="fa fa-times"></i></button>
+    <div class="modal-tabs">
+      <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <!-- Login -->
+    <div id="loginForm">
+      <h2 class="modal-title">Welcome Back</h2>
+      <input class="inp" type="email" id="loginEmail" placeholder="Email address" />
+      <input class="inp" type="password" id="loginPassword" placeholder="Password" />
+      <button class="btn-primary w-full" onclick="loginUser()">Login</button>
+      <div class="divider"><span>or</span></div>
+      <button class="btn-google w-full" onclick="googleSignIn()"><i class="fab fa-google"></i> Continue with Google</button>
+    </div>
+    <!-- Signup -->
+    <div id="signupForm" class="hidden">
+      <h2 class="modal-title">Create Account</h2>
+      <input class="inp" type="text" id="signupName" placeholder="Full name" />
+      <input class="inp" type="email" id="signupEmail" placeholder="Email address" />
+      <input class="inp" type="password" id="signupPassword" placeholder="Create password" />
+      <button class="btn-primary w-full" onclick="registerUser()">Create Account</button>
+      <div class="divider"><span>or</span></div>
+      <button class="btn-google w-full" onclick="googleSignIn()"><i class="fab fa-google"></i> Continue with Google</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SEARCH OVERLAY ========== -->
+<div id="searchOverlay" class="search-overlay hidden">
+  <div class="search-container">
+    <button class="search-close" onclick="closeSearch()"><i class="fa fa-times"></i></button>
+    <input type="text" id="searchInput" placeholder="Search for dresses, kurtas, tops…" oninput="handleSearch(this.value)" />
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<header id="navbar">
+  <div class="nav-top">
+    <span>✦ Free delivery on orders over Rs. 2,500 ✦ Use code FIZZA10 for 10% off ✦</span>
+  </div>
+  <nav class="nav-main">
+    <button class="nav-icon" onclick="openSearch()"><i class="fa fa-search"></i></button>
+    <a href="#" class="nav-logo" onclick="showPage('home')">Fizza Collection</a>
+    <div class="nav-icons">
+      <button class="nav-icon" id="authBtn" onclick="openModal('authModal')"><i class="fa fa-user"></i></button>
+      <button class="nav-icon" onclick="showPage('wishlist')"><i class="fa fa-heart"></i><span class="badge" id="wishBadge">0</span></button>
+      <button class="nav-icon" onclick="showPage('cart')"><i class="fa fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+      <button class="nav-icon mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+  <nav class="nav-links" id="navLinks">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="filterCategory('Women Wear')">Women Wear</a>
+    <a href="#" onclick="filterCategory('Casual')">Casual</a>
+    <a href="#" onclick="filterCategory('Formal')">Formal</a>
+    <a href="#" onclick="filterCategory('Party Wear')">Party Wear</a>
+    <a href="#" onclick="filterCategory('Seasonal')">Seasonal</a>
+    <a href="#" onclick="showPage('products')">All Collections</a>
+  </nav>
+</header>
+
+<!-- ========== PAGES ========== -->
+<main id="appRoot">
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80')">
+          <div class="hero-content">
+            <p class="hero-sub">New Season 2025</p>
+            <h1 class="hero-title">Elegance<br><em>Redefined</em></h1>
+            <p class="hero-desc">Discover the latest Pakistani luxury fashion, crafted for the modern woman.</p>
+            <button class="btn-primary" onclick="showPage('products')">Shop Collection</button>
+          </div>
+        </div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80')">
+          <div class="hero-content">
+            <p class="hero-sub">Party Wear Edit</p>
+            <h1 class="hero-title">Shine<br><em>All Night</em></h1>
+            <p class="hero-desc">Glamorous party wear for every celebration — from mehndi to formal galas.</p>
+            <button class="btn-primary" onclick="filterCategory('Party Wear')">Explore</button>
+          </div>
+        </div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80')">
+          <div class="hero-content">
+            <p class="hero-sub">Casual Chic</p>
+            <h1 class="hero-title">Effortless<br><em>Style</em></h1>
+            <p class="hero-desc">Everyday looks that never compromise on elegance.</p>
+            <button class="btn-primary" onclick="filterCategory('Casual')">Shop Casual</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+      <button class="hero-arrow left" onclick="changeSlide(-1)"><i class="fa fa-chevron-left"></i></button>
+      <button class="hero-arrow right" onclick="changeSlide(1)"><i class="fa fa-chevron-right"></i></button>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories-section">
+      <div class="section-header">
+        <p class="section-sub">Browse by Style</p>
+        <h2 class="section-title">Our Collections</h2>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="filterCategory('Women Wear')">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&q=80" alt="Women Wear" />
+          <div class="cat-label"><span>Women Wear</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Casual')">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Casual" />
+          <div class="cat-label"><span>Casual</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Formal')">
+          <img src="https://images.unsplash.com/photo-1550614000-4895a10e1bfd?w=400&q=80" alt="Formal" />
+          <div class="cat-label"><span>Formal</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Party Wear')">
+          <img src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=400&q=80" alt="Party Wear" />
+          <div class="cat-label"><span>Party Wear</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCategory('Seasonal')">
+          <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=400&q=80" alt="Seasonal" />
+          <div class="cat-label"><span>Seasonal</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section" style="background:var(--cream)">
+      <div class="section-header">
+        <p class="section-sub">Just In</p>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-outline" onclick="showPage('products')">View All Products</button>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+      <div class="promo-content">
+        <p class="section-sub" style="color:var(--gold)">Limited Time Offer</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:#fff;margin:.5rem 0">Up to 40% Off</h2>
+        <p style="color:rgba(255,255,255,.8);margin-bottom:1.5rem">On selected seasonal collections. Use code <strong>FIZZA40</strong></p>
+        <button class="btn-primary" onclick="showPage('products')">Shop Sale</button>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="section-header">
+        <p class="section-sub">What They Say</p>
+        <h2 class="section-title">Customer Love</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Absolutely stunning quality! The fabric is so luxurious and the fit is perfect. Fizza Collection never disappoints."</p>
+          <div class="reviewer"><strong>Ayesha Malik</strong><span>Lahore</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I ordered for my cousin's wedding — the party wear was breathtaking. Got so many compliments. Will definitely order again!"</p>
+          <div class="reviewer"><strong>Sana Hussain</strong><span>Karachi</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>"The casual collection is my everyday go-to. Comfortable, elegant and affordable. Delivery was super fast too!"</p>
+          <div class="reviewer"><strong>Noor Fatima</strong><span>Islamabad</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+      <div class="newsletter-content">
+        <h2>Stay in Style</h2>
+        <p>Subscribe for exclusive offers, new arrivals & style inspiration.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" />
+          <button class="btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /home -->
+
+  <!-- ===== PRODUCTS PAGE ===== -->
+  <div id="page-products" class="page hidden">
+    <div class="page-banner">
+      <h1 id="productsPageTitle">All Collections</h1>
+      <p>Discover your perfect look</p>
+    </div>
+    <div class="products-layout">
+      <!-- Sidebar -->
+      <aside class="filters-sidebar" id="filtersSidebar">
+        <div class="filter-header">
+          <h3>Filters</h3>
+          <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>Category</h4>
+          <label><input type="checkbox" value="Women Wear" onchange="applyFilters()"> Women Wear</label>
+          <label><input type="checkbox" value="Casual" onchange="applyFilters()"> Casual</label>
+          <label><input type="checkbox" value="Formal" onchange="applyFilters()"> Formal</label>
+          <label><input type="checkbox" value="Party Wear" onchange="applyFilters()"> Party Wear</label>
+          <label><input type="checkbox" value="Seasonal" onchange="applyFilters()"> Seasonal</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Size</h4>
+          <div class="size-btns">
+            <button class="size-btn" onclick="toggleSize(this,'S')">S</button>
+            <button class="size-btn" onclick="toggleSize(this,'M')">M</button>
+            <button class="size-btn" onclick="toggleSize(this,'L')">L</button>
+            <button class="size-btn" onclick="toggleSize(this,'XL')">XL</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="range" id="priceRange" min="0" max="15000" value="15000" oninput="updatePriceLabel(this.value);applyFilters()" />
+            <div class="price-labels"><span>Rs. 0</span><span id="priceLabel">Rs. 15,000</span></div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Color</h4>
+          <div class="color-swatches">
+            <button class="swatch" style="background:#2c2c2c" title="Black" onclick="toggleColor(this,'Black')"></button>
+            <button class="swatch" style="background:#f5e6d0" title="Beige" onclick="toggleColor(this,'Beige')"></button>
+            <button class="swatch" style="background:#c0392b" title="Red" onclick="toggleColor(this,'Red')"></button>
+            <button class="swatch" style="background:#8e44ad" title="Purple" onclick="toggleColor(this,'Purple')"></button>
+            <button class="swatch" style="background:#2980b9" title="Blue" onclick="toggleColor(this,'Blue')"></button>
+            <button class="swatch" style="background:#27ae60" title="Green" onclick="toggleColor(this,'Green')"></button>
+            <button class="swatch" style="background:#f39c12" title="Gold" onclick="toggleColor(this,'Gold')"></button>
+            <button class="swatch" style="background:#ecf0f1;border:1px solid #ccc" title="White" onclick="toggleColor(this,'White')"></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <div class="products-main">
+        <div class="sort-bar">
+          <span id="resultCount">0 products</span>
+          <div class="sort-right">
+            <button class="filter-toggle-btn" onclick="toggleFilterSidebar()"><i class="fa fa-sliders-h"></i> Filters</button>
+            <select id="sortSelect" onchange="applyFilters()">
+              <option value="latest">Latest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="popular">Popular</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div id="noProducts" class="no-products hidden">
+          <i class="fa fa-search"></i>
+          <p>No products match your filters.</p>
+          <button class="btn-outline" onclick="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /products -->
+
+  <!-- ===== PRODUCT DETAIL PAGE ===== -->
+  <div id="page-detail" class="page hidden">
+    <div class="breadcrumb">
+      <span onclick="showPage('home')">Home</span> /
+      <span onclick="showPage('products')">Collections</span> /
+      <span id="detailBreadcrumb">Product</span>
+    </div>
+    <div class="detail-layout">
+      <div class="detail-images">
+        <div class="detail-main-img">
+          <img id="detailMainImg" src="" alt="" />
+          <div class="zoom-hint"><i class="fa fa-search-plus"></i> Hover to zoom</div>
+        </div>
+        <div class="detail-thumbs" id="detailThumbs"></div>
+      </div>
+      <div class="detail-info">
+        <div class="detail-badges" id="detailBadges"></div>
+        <h1 id="detailName" class="detail-name"></h1>
+        <div class="detail-rating" id="detailRating"></div>
+        <div class="detail-price" id="detailPrice"></div>
+        <p id="detailDesc" class="detail-desc"></p>
+        <div class="detail-meta" id="detailMeta"></div>
+
+        <div class="detail-sizes">
+          <h4>Select Size <span class="size-guide">Size Guide</span></h4>
+          <div class="size-btns" id="detailSizeBtns"></div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-primary flex-1" onclick="addToCartFromDetail()"><i class="fa fa-shopping-bag"></i> Add to Cart</button>
+          <button class="btn-wish" id="detailWishBtn" onclick="toggleWishFromDetail()"><i class="fa fa-heart"></i></button>
+        </div>
+
+        <div class="detail-features">
+          <div class="feature-item"><i class="fa fa-truck"></i><span>Free delivery on orders above Rs. 2,500</span></div>
+          <div class="feature-item"><i class="fa fa-undo"></i><span>Easy 7-day returns & exchanges</span></div>
+          <div class="feature-item"><i class="fa fa-shield-alt"></i><span>100% authentic & quality guaranteed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <section class="section reviews-section">
+      <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem">Customer Reviews</h2>
+      <div id="reviewsList" class="reviews-list"></div>
+      <div class="add-review">
+        <h3>Write a Review</h3>
+        <div class="star-input" id="starInput">
+          <span onclick="setReviewStar(1)">★</span><span onclick="setReviewStar(2)">★</span>
+          <span onclick="setReviewStar(3)">★</span><span onclick="setReviewStar(4)">★</span>
+          <span onclick="setReviewStar(5)">★</span>
+        </div>
+        <input class="inp" id="reviewerName" placeholder="Your name" />
+        <textarea class="inp" id="reviewText" rows="3" placeholder="Share your experience…"></textarea>
+        <button class="btn-primary" onclick="submitReview()">Submit Review</button>
+      </div>
+    </section>
+  </div><!-- /detail -->
+
+  <!-- ===== CART PAGE ===== -->
+  <div id="page-cart" class="page hidden">
+    <div class="page-banner">
+      <h1>Shopping Cart</h1>
+      <p>Review your selected items</p>
+    </div>
+    <div class="cart-layout" id="cartLayout">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+    <div id="emptyCart" class="empty-state hidden">
+      <i class="fa fa-shopping-bag"></i>
+      <h3>Your cart is empty</h3>
+      <p>Looks like you haven't added anything yet.</p>
+      <button class="btn-primary" onclick="showPage('products')">Start Shopping</button>
+    </div>
+  </div><!-- /cart -->
+
+  <!-- ===== WISHLIST PAGE ===== -->
+  <div id="page-wishlist" class="page hidden">
+    <div class="page-banner">
+      <h1>My Wishlist</h1>
+      <p>Your saved favourites</p>
+    </div>
+    <div class="products-grid" id="wishlistGrid" style="padding:2rem var(--side-pad)"></div>
+    <div id="emptyWish" class="empty-state hidden">
+      <i class="fa fa-heart"></i>
+      <h3>Your wishlist is empty</h3>
+      <p>Save items you love by tapping the heart icon.</p>
+      <button class="btn-primary" onclick="showPage('products')">Explore Products</button>
+    </div>
+  </div><!-- /wishlist -->
+
+  <!-- ===== CHECKOUT PAGE ===== -->
+  <div id="page-checkout" class="page hidden">
+    <div class="page-banner">
+      <h1>Checkout</h1>
+      <p>Complete your order</p>
+    </div>
+    <div class="checkout-layout">
+      <div class="checkout-form">
+        <h3>Delivery Information</h3>
+        <div class="form-row">
+          <input class="inp" id="ckName" placeholder="Full Name" />
+          <input class="inp" id="ckPhone" placeholder="Phone Number" />
+        </div>
+        <input class="inp" id="ckEmail" placeholder="Email Address" />
+        <input class="inp" id="ckAddress" placeholder="Street Address" />
+        <div class="form-row">
+          <input class="inp" id="ckCity" placeholder="City" />
+          <input class="inp" id="ckPostal" placeholder="Postal Code" />
+        </div>
+
+        <h3 style="margin-top:2rem">Promo Code</h3>
+        <div class="promo-row">
+          <input class="inp" id="promoInput" placeholder="Enter promo code" />
+          <button class="btn-outline" onclick="applyPromo()">Apply</button>
+        </div>
+        <p id="promoMsg" style="font-size:.85rem;margin-top:.5rem;color:var(--gold)"></p>
+
+        <h3 style="margin-top:2rem">Payment Method</h3>
+        <div class="payment-options">
+          <label class="pay-option"><input type="radio" name="payment" value="cod" checked /> Cash on Delivery</label>
+          <label class="pay-option"><input type="radio" name="payment" value="online" /> Online Payment</label>
+        </div>
+
+        <button class="btn-primary w-full" style="margin-top:2rem" onclick="placeOrder()">Place Order</button>
+      </div>
+
+      <div class="checkout-summary" id="checkoutSummary"></div>
+    </div>
+  </div><!-- /checkout -->
+
+  <!-- ===== ORDER SUCCESS ===== -->
+  <div id="page-success" class="page hidden">
+    <div class="success-box">
+      <div class="success-icon"><i class="fa fa-check"></i></div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for shopping with Fizza Collection.<br>Your order has been confirmed.</p>
+      <p id="successOrderId" style="color:var(--gold);font-weight:600;margin:.5rem 0"></p>
+      <button class="btn-primary" onclick="showPage('home')">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div id="page-admin" class="page hidden">
+    <div class="page-banner">
+      <h1>Admin Panel</h1>
+      <p>Manage products & orders</p>
+    </div>
+    <div class="admin-layout">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('products',this)">Products</button>
+        <button class="admin-tab" onclick="switchAdminTab('orders',this)">Orders</button>
+      </div>
+      <div id="adminProducts">
+        <h3>Add New Product</h3>
+        <div class="form-row">
+          <input class="inp" id="adName" placeholder="Product Name" />
+          <input class="inp" id="adPrice" type="number" placeholder="Price (Rs.)" />
+        </div>
+        <div class="form-row">
+          <select class="inp" id="adCategory">
+            <option value="">Category</option>
+            <option>Women Wear</option><option>Casual</option>
+            <option>Formal</option><option>Party Wear</option><option>Seasonal</option>
+          </select>
+          <input class="inp" id="adColor" placeholder="Color" />
+        </div>
+        <input class="inp" id="adImage" placeholder="Image URL" />
+        <textarea class="inp" id="adDesc" rows="2" placeholder="Description"></textarea>
+        <div style="margin:.5rem 0">
+          <label>Sizes: </label>
+          <label style="margin-right:.5rem"><input type="checkbox" value="S" class="adSize"> S</label>
+          <label style="margin-right:.5rem"><input type="checkbox" value="M" class="adSize"> M</label>
+          <label style="margin-right:.5rem"><input type="checkbox" value="L" class="adSize"> L</label>
+          <label><input type="checkbox" value="XL" class="adSize"> XL</label>
+        </div>
+        <button class="btn-primary" onclick="adminAddProduct()">Add Product</button>
+        <h3 style="margin-top:2rem">All Products (<span id="adminProductCount">0</span>)</h3>
+        <div id="adminProductList"></div>
+      </div>
+      <div id="adminOrders" class="hidden">
+        <h3>All Orders</h3>
+        <div id="adminOrderList"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3 class="footer-logo">Fizza Collection</h3>
+      <p>Premium fashion for the modern Pakistani woman. Quality, elegance, and style — always.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('products')">Collections</a>
+      <a href="#" onclick="showPage('cart')">Cart</a>
+      <a href="#" onclick="showPage('wishlist')">Wishlist</a>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <a href="#" onclick="filterCategory('Women Wear')">Women Wear</a>
+      <a href="#" onclick="filterCategory('Casual')">Casual</a>
+      <a href="#" onclick="filterCategory('Formal')">Formal</a>
+      <a href="#" onclick="filterCategory('Party Wear')">Party Wear</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa fa-envelope"></i> hello@fizzacollection.pk</p>
+      <p><i class="fa fa-map-marker-alt"></i> Peshawar, Pakistan</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Fizza Collection. All rights reserved.</p>
+    <button class="admin-link" onclick="showAdminPanel()">Admin</button>
+  </div>
+</footer>
+
+<!-- Firebase SDKs -->
+<script type="module" src="script.js"></script>
+</body>
+</html>
